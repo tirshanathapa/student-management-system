@@ -2,124 +2,232 @@ Student Management System (SMS)
 
 Project Description
 
-This is a Student Management System developed using Django. It manages departments, students, courses, and student course enrollments through a customized Django Jazzmin admin panel.
+This is a Student Management System developed using Django. It manages students, departments, courses, and student course enrollments through a customized web interface and Django Jazzmin admin panel.
+
+The project was developed as part of the Django Internship Program.
 
 Technology Stack
 
-Python
-
-Django
-
-SQLite3
-
-Pillow
-
-Django Jazzmin
-
-HTML and CSS
+- Python
+- Django
+- SQLite3
+- HTML and CSS
+- Tailwind CSS
+- Django Jazzmin
+- Pillow
+- WhiteNoise
 
 Features
 
-Department management
-
-Student management
-
-Course management
-
-Student course enrollment
-
-Customized admin dashboard
-
-Search, filters, and model relationships
+- Department management (Create and List)
+- Student management (Create, Read, Update)
+- Course management
+- Student course enrollment
+- Student search and filtering
+- Department and status-based filtering
+- Student profile image upload
+- Form validation and error messages
+- Customized dashboard and navigation
+- Responsive design for mobile, tablet, and desktop
+- Django ORM query practice
+- Static and media file configuration
+- WhiteNoise static file serving
+- Student-course enrollment management.
+- Displayed enrollment count for each course.
 
 Installation and Setup
 
 1. Clone the repository
 
-git clone YOUR_GITHUB_REPOSITORY_URL cd sms_project 
+git clone https://github.com/tirshanathapa/student-management-system.git
+cd student-management-system
 
 2. Create a virtual environment
 
-python -m venv env 
+python -m venv env
 
 3. Activate the virtual environment (Windows)
 
-env\Scripts\activate 
+env\Scripts\activate
 
 4. Install dependencies
 
-pip install -r requirements.txt 
+pip install -r requirements.txt
 
 5. Apply migrations
 
-python manage.py migrate 
+python manage.py migrate
 
 6. Create a superuser
 
-python manage.py createsuperuser 
+python manage.py createsuperuser
 
 7. Run the development server
 
-python manage.py runserver 
+python manage.py runserver
 
-Open http://127.0.0.1:8000/admin/ in your browser.
+Open the application:
+
+http://127.0.0.1:8000/
+
+Admin panel:
+
+http://127.0.0.1:8000/admin/
 
 Project Structure
 
-sms_project/ │ ├── config/ │ ├── settings.py │ ├── urls.py │ └── ... │ ├── departments/ │ ├── models.py │ ├── admin.py │ ├── urls.py │ └── migrations/ │ ├── students/ │ ├── models.py │ ├── admin.py │ ├── urls.py │ └── migrations/ │ ├── courses/ │ ├── models.py │ ├── admin.py │ ├── urls.py │ └── migrations/ │ ├── docs/ │ └── screenshots/ │ ├── manage.py ├── requirements.txt └── README.md 
+sms_project/
+│
+├── config/
+│   ├── settings.py
+│   ├── urls.py
+│   └── ...
+│
+├── departments/
+│   ├── models.py
+│   ├── forms.py
+│   ├── views.py
+│   ├── urls.py
+│   └── migrations/
+│
+├── students/
+│   ├── models.py
+│   ├── forms.py
+│   ├── views.py
+│   ├── urls.py
+│   └── migrations/
+│
+├── courses/
+│   ├── models.py
+│   ├── views.py
+│   ├── urls.py
+│   └── migrations/
+│
+├── templates/
+│   ├── base.html
+│   ├── includes/
+│   ├── students/
+│   ├── departments/
+│   └── courses/
+│
+├── static/
+│   ├── css/
+│   └── js/
+│
+├── media/
+├── docs/
+│   └── screenshots/
+│
+├── orm_practice.py
+├── manage.py
+├── requirements.txt
+└── README.md
 
 Model Overview
 
-Department: Stores department name, code, and description.
+- Department: Stores department name, code, and description.
+- Student: Stores student details, department, contact information, and profile image.
+- Course: Stores course title, code, department, description, and credit hours.
+- Enrollment: Connects students with courses and stores enrollment status.
 
-Student: Stores student details, department, contact information, and profile image.
+Week 1 – Completed Tasks
 
-Course: Stores course title, code, department, description, and credit hours.
+- Django project setup and configuration.
+- Created Department, Student, Course, and Enrollment models.
+- Configured Django Jazzmin admin panel.
+- Registered models in Django Admin.
+- Implemented model relationships.
+- Added sample records and tested admin functionality.
 
-Enrollment: Connects students with courses and stores enrollment status.
+Week 2 – Completed Tasks
 
-Task 6 Testing Notes
+Task 1: Django ORM Practice
 
-Duplicate Enrollment: The Enrollment model has a unique constraint on the student and course fields. Attempt to create a duplicate enrollment in Django Admin and record the validation result here.
+- Completed 28 ORM practice functions.
+- Practiced basic queries, intermediate queries, and advanced queries.
 
-Department PROTECT: The Student model uses on_delete=models.PROTECT for its Department relationship. Attempt to delete a department that has students and record the result here.
+Task 2: Template Configuration
+
+- Configured project-level templates.
+- Connected templates with Django settings.
+
+Task 3: Template Inheritance
+
+- Created a base template.
+- Added reusable navbar, sidebar, and footer.
+- Implemented template inheritance.
+
+Task 4: Tailwind CSS
+
+- Integrated Tailwind CSS using CDN.
+- Styled tables, forms, buttons, and navigation.
+- Tested responsive layouts on mobile, tablet, and desktop.
+
+Task 5: Static and Media Files
+
+- Configured static files.
+- Configured media files.
+- Implemented student profile image display.
+
+Task 6: WhiteNoise
+
+- Installed and configured WhiteNoise.
+- Configured static files storage.
+- Successfully tested collectstatic.
+- Tested static file serving with DEBUG=False.
+
+Task 7: Display Database Data
+
+- Displayed student, department, and course records.
+- Implemented student search and filtering.
+- Added student detail page.
+
+Task 8: Django Forms
+
+- Created Department ModelForm.
+- Created StudentSearchForm.
+- Created StudentForm using ModelForm.
+- Implemented student creation and updating.
+- Added email, date of birth, and phone validation.
+- Implemented form error messages and Tailwind styling.
+
+Challenges and Solutions
+
+- Resolved Django model and migration issues.
+- Fixed form import and indentation errors.
+- Implemented custom form validation.
+- Fixed form styling and input border visibility.
+- Tested responsive layouts across different screen sizes.
+- Configured static and media file handling.
 
 Screenshots
 
-Screenshots of the customized Django Jazzmin admin panel are stored in docs/screenshots/.
+Project screenshots are stored in "docs/screenshots/".
 
-## Screenshots
+Students List
 
-### Admin Login
-![Login](docs/screenshots/login.png)
+"Students List" (docs/screenshots/student-list.png)
 
-### Admin Dashboard
-![Dashboard](docs/screenshots/dashboard.png)
+Courses List
 
-### Departments
-![Departments](docs/screenshots/departments.png)
+"Courses List" (docs/screenshots/course-list.png)
 
-### Students
-![Students](docs/screenshots/students.png)
+Departments List
 
-### Courses
-![Courses](docs/screenshots/courses.png)
+"Departments List" (docs/screenshots/department-list.png)
 
-### Enrollments
-![Enrollments](docs/screenshots/enrollments.png)
+Mobile View
 
-Login page
+"Mobile View" (docs/screenshots/mobile-view.png)
 
-Admin dashboard
+Tablet View
 
-Department list
+"Tablet View" (docs/screenshots/tablet-view.png)
 
-Student list
+Student Edit and Detail
 
-Course list
-
-Enrollment list
+"Student Edit and Detail" (docs/screenshots/student-edit-detail.png)
 
 Developer
 
-Student Management System - Django Internship Program, Week 1.
+Student Management System – Django Internship Program, Week 1 and Week 2.

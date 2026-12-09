@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}Departments{% endblock %}
+
+{% block content %}
+<div>
+    <h1 class="mb-6 text-2xl font-bold text-slate-800">
+        Departments List
+    </h1>
+
+    <div class="overflow-x-auto rounded-lg bg-white shadow">
+        <table class="w-full text-left">
+            <thead class="bg-slate-100">
+                <tr>
+                    <th class="p-3">ID</th>
+                    <th class="p-3">Department Name</th>
+                    <th class="p-3">Code</th>
+                    <th class="p-3">Description</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for department in departments %}
+                <tr class="border-t table-row-hover">
+                    <td class="p-3">{{ department.id }}</td>
+                    <td class="p-3">{{ department.name }}</td>
+                    <td class="p-3">{{ department.code }}</td>
+                    <td class="p-3">{{ department.description }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="4" class="p-4 text-center">
+                        No departments found.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

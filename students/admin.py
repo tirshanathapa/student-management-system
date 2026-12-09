@@ -26,3 +26,14 @@ class StudentAdmin(admin.ModelAdmin):
     )
 
     ordering = ("full_name",)
+
+    fields = (
+    "full_name",
+    "email",
+    "roll_number",
+    "department",
+    "date_of_birth",
+    "phone",
+    "profile_image",
+    "is_active",
+)

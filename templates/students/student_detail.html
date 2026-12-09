@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}Student Details{% endblock %}
+
+{% block content %}
+<div class="max-w-3xl rounded-xl bg-white p-6 shadow">
+
+    <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
+        <h1 class="text-2xl font-bold text-slate-800">
+            Student Details
+        </h1>
+
+        <a href="{% url 'students:update' student.pk %}"
+           class="rounded-lg bg-indigo-600 px-5 py-2 text-white hover:bg-indigo-700">
+            Edit Student
+        </a>
+    </div>
+
+    {% if student.profile_image %}
+        <img
+            src="{{ student.profile_image.url }}"
+            alt="{{ student.full_name }}"
+            class="mb-6 h-32 w-32 rounded-full object-cover"
+        >
+    {% else %}
+        <p class="mb-6 text-slate-500">
+            No profile image uploaded.
+        </p>
+    {% endif %}
+
+    <div class="space-y-3">
+        <p><strong>Name:</strong> {{ student.full_name }}</p>
+        <p><strong>Email:</strong> {{ student.email }}</p>
+        <p><strong>Roll Number:</strong> {{ student.roll_number }}</p>
+        <p><strong>Department:</strong> {{ student.department }}</p>
+        <p><strong>Phone:</strong> {{ student.phone }}</p>
+        <p><strong>Status:</strong>
+            {% if student.is_active %}Active{% else %}Inactive{% endif %}
+        </p>
+    </div>
+
+</div>
+{% endblock %}
