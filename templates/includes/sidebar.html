@@ -6,6 +6,16 @@
     </p>
 
     <ul class="space-y-1 text-sm">
+
+        <li>
+            <a href="{% url 'dashboard' %}"
+               class="block rounded-lg px-3 py-2 hover:bg-indigo-50 hover:text-indigo-700
+               {% if request.resolver_match.url_name == 'dashboard' %}
+               bg-indigo-50 font-semibold text-indigo-700{% endif %}">
+                Dashboard
+            </a>
+        </li>
+
         <li>
             <a href="{% url 'students:list' %}"
                class="block rounded-lg px-3 py-2 hover:bg-indigo-50 hover:text-indigo-700
@@ -32,5 +42,15 @@
                 Courses
             </a>
         </li>
+
+        <li>
+            <a href="{% url 'courses:enrollment_list' %}"
+               class="block rounded-lg px-3 py-2 hover:bg-indigo-50 hover:text-indigo-700
+               {% if request.resolver_match.url_name == 'enrollment_list' or request.resolver_match.url_name == 'enrollment_create' or request.resolver_match.url_name == 'enrollment_update' or request.resolver_match.url_name == 'enrollment_delete' %}
+               bg-indigo-50 font-semibold text-indigo-700{% endif %}">
+                Enrollments
+            </a>
+        </li>
+
     </ul>
 </aside>

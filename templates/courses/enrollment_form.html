@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}Add Enrollment{% endblock %}
+
+{% block content %}
+<div class="max-w-2xl mx-auto bg-white p-6 rounded-xl shadow">
+
+    <h1 class="text-2xl font-bold mb-6">
+        Add New Enrollment
+    </h1>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {% if form.non_field_errors %}
+    <div class="bg-red-100 text-red-700 p-3 rounded-lg mb-4">
+        {% for error in form.non_field_errors %}
+            <p>{{ error }}</p>
+        {% endfor %}
+    </div>
+{% endif %}
+
+        {% for field in form %}
+        <div class="mb-4">
+            <label class="block font-semibold mb-2">
+                {{ field.label }}
+            </label>
+
+            {{ field }}
+
+            {% for error in field.errors %}
+                <p class="text-red-600 text-sm">{{ error }}</p>
+            {% endfor %}
+        </div>
+        {% endfor %}
+
+        <button type="submit"
+                class="bg-blue-600 text-white px-5 py-2 rounded-lg">
+            Save Enrollment
+        </button>
+
+        <a href="{% url 'courses:enrollment_list' %}"
+           class="bg-gray-300 px-5 py-2 rounded-lg">
+            Cancel
+        </a>
+    </form>
+
+</div>
+{% endblock %}

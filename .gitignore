@@ -4,7 +4,8 @@ db.sqlite3
 .env
 __pycache__/
 *.py[cod]
-media/
 .vscode/
 staticfiles/
 media/
+*.log
+.DS_Store

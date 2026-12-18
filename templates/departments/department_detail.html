@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto bg-white p-6 rounded-xl shadow">
+    <h1 class="text-2xl font-bold mb-4">
+        Department Details
+    </h1>
+
+    <p><strong>Name:</strong> {{ department.name }}</p>
+    <p><strong>Code:</strong> {{ department.code }}</p>
+    <p><strong>Description:</strong> {{ department.description }}</p>
+
+</div>
+{% endblock %}

@@ -17,7 +17,7 @@
                 </svg>
             </button>
 
-            <a href="{% url 'students:list' %}"
+            <a href="{% url 'dashboard' %}"
                class="text-lg font-semibold">
                 Student Management System
             </a>
@@ -34,6 +34,9 @@
 
             <a href="{% url 'courses:list' %}"
                class="hover:underline">Courses</a>
+
+            <a href="{% url 'courses:enrollment_list' %}"
+               class="hover:underline">Enrollments</a>
 
             <a href="{% url 'admin:index' %}"
                class="rounded bg-white/10 px-3 py-1 hover:bg-white/20">

@@ -4,8 +4,9 @@ from . import views
 app_name = "students"
 
 urlpatterns = [
-    path("", views.student_list, name="list"),
-    path("<int:pk>/", views.student_detail, name="detail"),
-    path("create/", views.student_create, name="create"),
-    path("<int:pk>/edit/", views.student_update, name="update"),
+    path("", views.StudentListView.as_view(), name="list"),
+    path("create/", views.StudentCreateView.as_view(), name="create"),
+    path("<int:pk>/", views.StudentDetailView.as_view(), name="detail"),
+    path("<int:pk>/edit/", views.StudentUpdateView.as_view(), name="update"),
+    path("<int:pk>/delete/", views.StudentDeleteView.as_view(), name="delete"),
 ]

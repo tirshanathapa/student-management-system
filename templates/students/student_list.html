@@ -23,9 +23,30 @@
 
     {{ form.status }}
 
+    <select name="sort"
+            class="rounded-lg border border-gray-300 p-2">
+
+        <option value="name" {% if request.GET.sort == "name" or not request.GET.sort %}selected{% endif %}>
+            Name A-Z
+        </option>
+
+        <option value="name_desc" {% if request.GET.sort == "name_desc" %}selected{% endif %}>
+            Name Z-A
+        </option>
+
+        <option value="newest" {% if request.GET.sort == "newest" %}selected{% endif %}>
+            Newest First
+        </option>
+
+        <option value="oldest" {% if request.GET.sort == "oldest" %}selected{% endif %}>
+            Oldest First
+        </option>
+
+    </select>
+
     <button type="submit"
         class="rounded-lg bg-blue-600 px-4 py-2 text-white">
-        Search
+        Search / Sort
     </button>
 
 </form>
@@ -41,6 +62,7 @@
                     <th class="p-3">Email</th>
                     <th class="p-3">Roll Number</th>
                     <th class="p-3">Department</th>
+                    <th class="p-3">Actions</th>
                 </tr>
             </thead>
 
@@ -58,6 +80,20 @@
                     <td class="p-3">{{ student.email }}</td>
                     <td class="p-3">{{ student.roll_number }}</td>
                     <td class="p-3">{{ student.department }}</td>
+
+                    <td class="p-3">
+    <a href="{% url 'students:update' student.pk %}"
+       class="text-blue-600 hover:underline font-semibold">
+        Edit
+    </a>
+
+    <span class="text-black-400"> | </span>
+
+    <a href="{% url 'students:delete' student.pk %}"
+       class="text-red-600 hover:underline font-semibold">
+        Delete
+    </a>
+</td>
                 </tr>
                 {% empty %}
                 <tr>
@@ -69,5 +105,26 @@
             </tbody>
         </table>
     </div>
+
+   <div class="mt-6 flex justify-center items-center gap-4">
+
+    {% if page_obj.has_previous %}
+        <a href="?page={{ page_obj.previous_page_number }}&sort={{ request.GET.sort }}"
+           class="px-4 py-2 bg-blue-600 text-white rounded">
+            Previous
+        </a>
+    {% endif %}
+
+    <span>
+        Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+    </span>
+
+    {% if page_obj.has_next %}
+        <a href="?page={{ page_obj.next_page_number }}&sort={{ request.GET.sort }}"
+           class="px-4 py-2 bg-blue-600 text-white rounded">
+            Next
+        </a>
+    {% endif %}
+
 </div>
 {% endblock %}

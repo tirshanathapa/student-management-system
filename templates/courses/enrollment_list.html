@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block title %}Enrollments{% endblock %}
+
+{% block content %}
+<div>
+    <div class="mb-6 flex justify-between items-center">
+    <h1 class="text-2xl font-bold text-slate-800">
+        Enrollment List
+    </h1>
+
+    <div class="flex gap-3">
+        <a href="{% url 'courses:list' %}"
+           class="bg-yellow-600 text-white px-4 py-2 rounded-lg">
+            Courses List
+        </a>
+
+        <a href="{% url 'courses:enrollment_create' %}"
+           class="bg-blue-600 text-white px-4 py-2 rounded-lg">
+            Add Enrollment
+        </a>
+    </div>
+</div>
+
+    <div class="overflow-x-auto rounded-lg bg-white shadow">
+        <table class="w-full text-left">
+            <thead class="bg-slate-100">
+                <tr>
+                    <th class="p-3">ID</th>
+                    <th class="p-3">Student</th>
+                    <th class="p-3">Course</th>
+                    <th class="p-3">Enrolled At</th>
+                    <th class="p-3">Status</th>
+                    <th class="p-3">Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for enrollment in enrollments %}
+                <tr class="border-t">
+                    <td class="p-3">{{ enrollment.id }}</td>
+                    <td class="p-3">{{ enrollment.student }}</td>
+                    <td class="p-3">{{ enrollment.course }}</td>
+                    <td class="p-3">{{ enrollment.enrolled_at|date:"Y-m-d" }}</td>
+                    <td class="p-3">{{ enrollment.get_status_display }}</td>
+
+                    <td class="p-3">
+                        <a href="{% url 'courses:enrollment_update' enrollment.pk %}"
+                           class="text-blue-600 hover:underline font-semibold">
+                            Edit
+                        </a>
+                        |
+                        <a href="{% url 'courses:enrollment_delete' enrollment.pk %}"
+                           class="text-red-600 hover:underline font-semibold">
+                            Delete
+                        </a>
+                    </td>
+                </tr>
+
+                {% empty %}
+                <tr>
+                    <td colspan="6" class="p-4 text-center">
+                        No enrollments found.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

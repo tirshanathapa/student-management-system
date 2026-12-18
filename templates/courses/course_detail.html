@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}Course Details{% endblock %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto bg-white p-6 rounded-xl shadow">
+
+    <h1 class="text-2xl font-bold mb-4">Course Details</h1>
+
+    <p><strong>Title:</strong> {{ course.title }}</p>
+    <p><strong>Code:</strong> {{ course.code }}</p>
+    <p><strong>Department:</strong> {{ course.department.name }}</p>
+    <p><strong>Description:</strong> {{ course.description }}</p>
+    <p><strong>Credit Hours:</strong> {{ course.credit_hours }}</p>
+
+</div>
+{% endblock %}

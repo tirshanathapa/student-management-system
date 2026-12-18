@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}Delete Course{% endblock %}
+
+{% block content %}
+<div class="max-w-lg mx-auto bg-white p-6 rounded-xl shadow">
+
+    <h1 class="text-xl font-bold text-red-600">
+        Delete Course?
+    </h1>
+
+    <p class="mt-4">
+        Are you sure you want to delete
+        <strong>{{ course.title }}</strong>?
+    </p>
+
+    <form method="POST" class="mt-6">
+        {% csrf_token %}
+
+        <button type="submit"
+                class="bg-red-600 text-white px-4 py-2 rounded">
+            Yes, Delete
+        </button>
+
+        <a href="{% url 'courses:list' %}"
+           class="bg-gray-300 px-4 py-2 rounded">
+            Cancel
+        </a>
+    </form>
+
+</div>
+{% endblock %}
